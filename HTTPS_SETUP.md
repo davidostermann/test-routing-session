@@ -1,5 +1,9 @@
 # HTTPS Setup Instructions for testmyrouter.tech
 
+## prerequisite
+
+`testmyrouter.tech`should existe to obtain letsencrypt certificate
+
 ## Required Actions Outside the Codebase
 
 ### 1. Obtain SSL/TLS Certificates

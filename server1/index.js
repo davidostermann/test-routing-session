@@ -4,9 +4,20 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
+// Hardcoded users for demo purposes
+const users = [
+  { username: 'alice', password: 'pass123' },
+  { username: 'bob', password: 'secret456' },
+  { username: 'charlie', password: 'demo789' }
+];
+
 // View engine configuration
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+
+// Body parser middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Serve static files
 app.use(express.static(path.join(__dirname, 'public')));
@@ -23,46 +34,81 @@ app.use(session({
   }
 }));
 
-// Route to create/renew session
-app.post('/session/start', (req, res) => {
-  req.session.regenerate((err) => {
-    if (err) {
-      return res.status(500).json({ error: 'Failed to create session' });
-    }
-    req.session.createdAt = new Date().toISOString();
-    req.session.save((err) => {
-      if (err) {
-        return res.status(500).json({ error: 'Failed to save session' });
-      }
-      res.json({ 
-        sessionId: req.sessionID,
-        message: 'Session created/renewed successfully' 
-      });
-    });
-  });
+// Middleware to update lastAccess and visitCount
+app.use((req, res, next) => {
+  if (req.session && req.session.username) {
+    req.session.lastAccess = new Date().toISOString();
+    req.session.visitCount = (req.session.visitCount || 0) + 1;
+  }
+  next();
 });
 
-// Route to destroy session
-app.post('/session/destroy', (req, res) => {
+// Login route
+app.post('/login', (req, res) => {
+  const { username, password } = req.body;
+  
+  // Validate credentials
+  const user = users.find(u => u.username === username && u.password === password);
+  
+  if (user) {
+    // Successful login
+    req.session.regenerate((err) => {
+      if (err) {
+        return res.status(500).json({ error: 'Failed to create session' });
+      }
+      
+      // Initialize session data
+      req.session.username = username;
+      req.session.lastAccess = new Date().toISOString();
+      req.session.visitCount = 1;
+      
+      req.session.save((err) => {
+        if (err) {
+          return res.status(500).json({ error: 'Failed to save session' });
+        }
+        res.json({ 
+          success: true,
+          message: 'Login successful',
+          username: username
+        });
+      });
+    });
+  } else {
+    // Failed login
+    res.status(401).json({ 
+      success: false,
+      error: 'Invalid username or password' 
+    });
+  }
+});
+
+// Logout route
+app.post('/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
-      return res.status(500).json({ error: 'Failed to destroy session' });
+      return res.status(500).json({ error: 'Failed to logout' });
     }
     res.clearCookie('connect.sid');
-    res.json({ message: 'Session destroyed successfully' });
+    res.json({ success: true, message: 'Logged out successfully' });
   });
 });
 
 // Route to check session status
 app.get('/session/status', (req, res) => {
-  if (req.session && req.session.createdAt) {
+  if (req.session && req.session.username) {
     res.json({
       active: true,
+      loggedIn: true,
       sessionId: req.sessionID,
-      createdAt: req.session.createdAt
+      username: req.session.username,
+      lastAccess: req.session.lastAccess,
+      visitCount: req.session.visitCount
     });
   } else {
-    res.json({ active: false });
+    res.json({ 
+      active: false,
+      loggedIn: false 
+    });
   }
 });
 

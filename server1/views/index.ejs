@@ -3,25 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Server1 - Session Management</title>
+  <title>Server1 - Login System</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <h1>Welcome to Server1</h1>
   
-  <div class="session-info">
-    <h2>Session Management</h2>
-    <div id="sessionStatus" class="session-status inactive">
-      Checking session status...
+  <div class="container">
+    <!-- Login Form (shown when not logged in) -->
+    <div id="loginForm" class="login-form" style="display: none;">
+      <h2>Please Login</h2>
+      <form onsubmit="login(event)">
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+      <div class="user-hints">
+        <p><small>Demo users: alice/pass123, bob/secret456, charlie/demo789</small></p>
+      </div>
     </div>
-    
-    <div>
-      <button class="btn-start" onclick="startSession()">
-        Open/Renew Session
-      </button>
-      <button class="btn-close" onclick="closeSession()">
-        Close Session
-      </button>
+
+    <!-- Session Info (shown when logged in) -->
+    <div id="sessionInfo" class="session-info" style="display: none;">
+      <h2>Session Active</h2>
+      <div id="sessionDetails" class="session-details">
+        <div class="detail-row">
+          <span class="label">Username:</span>
+          <span id="displayUsername" class="value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Last Access:</span>
+          <span id="displayLastAccess" class="value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Visit Count:</span>
+          <span id="displayVisitCount" class="value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Session ID:</span>
+          <span id="displaySessionId" class="value"></span>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-state">
+      Checking session status...
     </div>
   </div>
 
