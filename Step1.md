@@ -1,4 +1,4 @@
-# Prompt for Building an Information System with Reverse Proxy and Two Node.js Servers
+# Step 1 : Building an Information System with Reverse Proxy rounting to two distinct Node.js Servers
 
 ## Architecture Overview
 Create an information system composed of **three components**, all running in **Docker containers** and orchestrated using **Docker Compose**:
@@ -40,3 +40,6 @@ Create an information system composed of **three components**, all running in **
   - `docker-compose.yml` to run the entire system.
 - Ensure all services communicate via an internal Docker network.
 - Expose the reverse proxy on port **80** for external access.
+
+# Step 2 : Configure https
+

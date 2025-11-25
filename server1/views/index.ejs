@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server1 - Session Management</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Welcome to Server1</h1>
+  
+  <div class="session-info">
+    <h2>Session Management</h2>
+    <div id="sessionStatus" class="session-status inactive">
+      Checking session status...
+    </div>
+    
+    <div>
+      <button class="btn-start" onclick="startSession()">
+        Open/Renew Session
+      </button>
+      <button class="btn-close" onclick="closeSession()">
+        Close Session
+      </button>
+    </div>
+  </div>
+
+  <script src="/js/session.js"></script>
+</body>
+</html>
