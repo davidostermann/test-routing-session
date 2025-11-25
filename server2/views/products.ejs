@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Server2</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="user-info">
+    <h2>👤 Session Information</h2>
+    <div class="info-row">
+      <span class="info-label">Username:</span>
+      <span class="info-value"><strong><%= session.username %></strong></span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Last Access:</span>
+      <span class="info-value"><%= new Date(session.lastAccess).toLocaleString() %></span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Visit Count:</span>
+      <span class="info-value"><%= session.visitCount %></span>
+    </div>
+  </div>
+
+  <div class="products">
+    <h1>
+      🛍️ Product Page 
+      <span class="server-badge">Server2</span>
+    </h1>
+    <p>This is <strong>protected content</strong> that requires authentication from Server1.</p>
+    <p>✅ Your session has been validated and you have access to view our products.</p>
+    
+    <h2>Available Products:</h2>
+    <ul class="product-list">
+      <li>
+        <span class="product-name">Premium Widget A</span>
+        <span class="product-price">$29.99</span>
+        <div class="product-description">
+          High-quality widget for professional use
+        </div>
+      </li>
+      <li>
+        <span class="product-name">Deluxe Widget B</span>
+        <span class="product-price">$49.99</span>
+        <div class="product-description">
+          Advanced features with extended warranty
+        </div>
+      </li>
+      <li>
+        <span class="product-name">Enterprise Widget C</span>
+        <span class="product-price">$79.99</span>
+        <div class="product-description">
+          Full suite with premium support package
+        </div>
+      </li>
+    </ul>
+  </div>
+</body>
+</html>

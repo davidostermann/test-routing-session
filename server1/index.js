@@ -112,6 +112,39 @@ app.get('/session/status', (req, res) => {
   }
 });
 
+// Public API endpoint to validate session (for Server2)
+app.get('/api/validate-session', (req, res) => {
+  const sessionId = req.query.sessionId || req.headers['x-session-id'];
+  
+  if (!sessionId) {
+    return res.status(400).json({ 
+      valid: false, 
+      error: 'Session ID required' 
+    });
+  }
+  
+  // Get session from store
+  const sessionStore = req.sessionStore;
+  sessionStore.get(sessionId, (err, session) => {
+    if (err || !session || !session.username) {
+      return res.status(401).json({ 
+        valid: false, 
+        error: 'Invalid or expired session' 
+      });
+    }
+    
+    // Return session data
+    res.json({
+      valid: true,
+      session: {
+        username: session.username,
+        lastAccess: session.lastAccess,
+        visitCount: session.visitCount
+      }
+    });
+  });
+});
+
 // Main page with session UI
 app.get('*', (req, res) => {
   res.render('index');

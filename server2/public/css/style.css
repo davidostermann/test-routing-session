@@ -1,0 +1,172 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+h1 {
+  color: #333;
+  text-align: center;
+}
+
+/* User Info Card */
+.user-info {
+  background: #e7f3ff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 2px solid #007bff;
+}
+
+.user-info h2 {
+  margin-top: 0;
+  color: #007bff;
+}
+
+.info-row {
+  display: flex;
+  padding: 8px 0;
+  border-bottom: 1px solid #cce5ff;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-weight: bold;
+  min-width: 120px;
+  color: #555;
+}
+
+.info-value {
+  color: #333;
+}
+
+/* Products Section */
+.products {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.products h1 {
+  color: #28a745;
+  margin-top: 0;
+}
+
+.product-list {
+  list-style: none;
+  padding: 0;
+}
+
+.product-list li {
+  padding: 15px;
+  margin: 10px 0;
+  background: #f8f9fa;
+  border-radius: 5px;
+  border-left: 4px solid #28a745;
+}
+
+.product-name {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.product-price {
+  color: #28a745;
+  font-size: 20px;
+  float: right;
+}
+
+.product-description {
+  clear: both;
+  color: #666;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.server-badge {
+  display: inline-block;
+  background: #6c757d;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+/* Error Page */
+.error-container {
+  background: #f8d7da;
+  padding: 40px;
+  border-radius: 8px;
+  border: 2px solid #f5c6cb;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 600px;
+  margin: 100px auto;
+}
+
+.error-container h1 {
+  color: #721c24;
+  font-size: 36px;
+  margin: 0 0 20px 0;
+}
+
+.error-container p {
+  color: #721c24;
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+.login-link {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 30px;
+  background: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.login-link:hover {
+  background: #0056b3;
+}
+
+.icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    margin: 20px auto;
+    padding: 10px;
+  }
+  
+  .products {
+    padding: 20px;
+  }
+  
+  .info-row {
+    flex-direction: column;
+  }
+  
+  .info-label {
+    margin-bottom: 5px;
+  }
+  
+  .product-price {
+    float: none;
+    display: block;
+    margin-top: 10px;
+  }
+}
